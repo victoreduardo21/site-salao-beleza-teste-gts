@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière Studio — Salão de Beleza | Modelo Demonstrativo GTS</title>
+<meta name="description" content="Modelo demonstrativo de site para salão de beleza criado pela GTS Global Tech Software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171310;--panel:#221c17;--gold:#c9a36a;--cream:#f5ede3;--muted:#b8a894}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+a{color:inherit;text-decoration:none}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;z-index:10;background:linear-gradient(rgba(23,19,16,.85),transparent)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;letter-spacing:.08em}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:28px;align-items:center;font-size:.9rem}
+.lang button{background:none;border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:20px;cursor:pointer;font-size:.8rem}
+.lang button.on{background:var(--gold);color:#171310}
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(23,19,16,.92) 30%,rgba(23,19,16,.25)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1800&q=80') center/cover;padding:120px 6vw 80px}
+.hero small{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:.75rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.08;margin:18px 0;max-width:12ch}
+.hero h1 em{color:var(--gold)}
+.hero p{max-width:46ch;color:var(--muted);margin-bottom:34px}
+.btn{display:inline-block;background:var(--gold);color:#171310;padding:15px 34px;border-radius:40px;font-weight:600;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,163,106,.35)}
+.btn.ghost{background:none;border:1px solid var(--cream);color:var(--cream);margin-left:12px}
+section{padding:100px 6vw}
+.kicker{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:.72rem}
+h2{font-size:clamp(2rem,4vw,3rem);margin:14px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid #352b21;border-radius:18px;padding:34px 28px;transition:.25s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card h3{font-size:1.35rem;margin-bottom:10px;color:var(--gold)}
+.card p{color:var(--muted);font-size:.95rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gal img{width:100%;height:340px;object-fit:cover;border-radius:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.split img{width:100%;height:520px;object-fit:cover;border-radius:20px}
+.split p{color:var(--muted);margin-bottom:18px}
+.cta{text-align:center;background:linear-gradient(rgba(23,19,16,.88),rgba(23,19,16,.88)),url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1800&q=80') center/cover}
+footer{padding:44px 6vw;border-top:1px solid #352b21;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.88rem}
+.float{position:fixed;right:22px;bottom:22px;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 26px rgba(0,0,0,.4);z-index:20}
+@media(max-width:820px){nav a{display:none}.split{grid-template-columns:1fr}.hero{background:linear-gradient(rgba(23,19,16,.82),rgba(23,19,16,.6)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80') center/cover}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">LUMIÈRE <span>STUDIO</span></div>
+  <nav>
+    <a href="#servicos" data-pt="Serviços" data-en="Services">Serviços</a>
+    <a href="#galeria" data-pt="Galeria" data-en="Gallery">Galeria</a>
+    <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+    <span class="lang"><button id="bpt" class="on" onclick="setLang('pt')">PT</button> <button id="ben" onclick="setLang('en')">EN</button></span>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <small data-pt="Salão de beleza &amp; bem-estar" data-en="Beauty salon &amp; wellness">Salão de beleza &amp; bem-estar</small>
+    <h1 data-pt="Sua beleza, <em>elevada</em> a outro nível." data-en="Your beauty, <em>elevated</em> to another level.">Sua beleza, <em>elevada</em> a outro nível.</h1>
+    <p data-pt="Cabelo, coloração, manicure e tratamentos em um espaço pensado para você relaxar e sair renovada. Agende em segundos pelo WhatsApp." data-en="Hair, color, nails and treatments in a space designed for you to relax and leave renewed. Book in seconds on WhatsApp.">Cabelo, coloração, manicure e tratamentos em um espaço pensado para você relaxar e sair renovada. Agende em segundos pelo WhatsApp.</p>
+    <a class="btn" href="https://wa.me/5513996104848?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20sal%C3%A3o." target="_blank" data-pt="Agendar pelo WhatsApp" data-en="Book on WhatsApp">Agendar pelo WhatsApp</a>
+    <a class="btn ghost" href="#servicos" data-pt="Ver serviços" data-en="See services">Ver serviços</a>
+  </div>
+</div>
+
+<section id="servicos">
+  <span class="kicker" data-pt="Serviços" data-en="Services">Serviços</span>
+  <h2 data-pt="Tudo para o seu momento de cuidado" data-en="Everything for your self-care moment">Tudo para o seu momento de cuidado</h2>
+  <div class="grid">
+    <div class="card"><h3 data-pt="Corte &amp; Escova" data-en="Cut &amp; Blowout">Corte &amp; Escova</h3><p data-pt="Cortes modernos e finalização profissional para todos os tipos de cabelo." data-en="Modern cuts and professional finishing for every hair type.">Cortes modernos e finalização profissional para todos os tipos de cabelo.</p></div>
+    <div class="card"><h3 data-pt="Coloração &amp; Mechas" data-en="Color &amp; Highlights">Coloração &amp; Mechas</h3><p data-pt="Balayage, morena iluminada e coloração completa com diagnóstico dos fios." data-en="Balayage, dimensional brunette and full color with a hair diagnosis first.">Balayage, morena iluminada e coloração completa com diagnóstico dos fios.</p></div>
+    <div class="card"><h3 data-pt="Tratamentos" data-en="Treatments">Tratamentos</h3><p data-pt="Reconstrução, hidratação profunda e cronograma capilar personalizado." data-en="Reconstruction, deep hydration and a personalized hair-care schedule.">Reconstrução, hidratação profunda e cronograma capilar personalizado.</p></div>
+    <div class="card"><h3 data-pt="Manicure &amp; Pedicure" data-en="Manicure &amp; Pedicure">Manicure &amp; Pedicure</h3><p data-pt="Unhas em gel, esmaltação e spa dos pés com materiais esterilizados." data-en="Gel nails, polish and foot spa with sterilized tools.">Unhas em gel, esmaltação e spa dos pés com materiais esterilizados.</p></div>
+    <div class="card"><h3 data-pt="Maquiagem &amp; Sobrancelhas" data-en="Makeup &amp; Brows">Maquiagem &amp; Sobrancelhas</h3><p data-pt="Produção para eventos, design de sobrancelhas e lash lifting." data-en="Event makeup, brow design and lash lifting.">Produção para eventos, design de sobrancelhas e lash lifting.</p></div>
+    <div class="card"><h3 data-pt="Noivas &amp; Eventos" data-en="Bridal &amp; Events">Noivas &amp; Eventos</h3><p data-pt="Pacotes completos de produção para o seu grande dia, com prova inclusa." data-en="Complete bridal packages for your big day, trial included.">Pacotes completos de produção para o seu grande dia, com prova inclusa.</p></div>
+  </div>
+</section>
+
+<section id="galeria">
+  <span class="kicker" data-pt="Galeria" data-en="Gallery">Galeria</span>
+  <h2 data-pt="Um espaço feito para você" data-en="A space made for you">Um espaço feito para você</h2>
+  <div class="gal">
+    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=900&q=80" alt="Interior do salão">
+    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&q=80" alt="Cabelo finalizado">
+    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&q=80" alt="Manicure">
+    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=900&q=80" alt="Maquiagem">
+  </div>
+</section>
+
+<section id="sobre" class="split">
+  <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000&q=80" alt="Equipe do salão">
+  <div>
+    <span class="kicker" data-pt="Sobre nós" data-en="About us">Sobre nós</span>
+    <h2 data-pt="Beleza com técnica, carinho e hora marcada" data-en="Beauty with technique, care and your time respected">Beleza com técnica, carinho e hora marcada</h2>
+    <p data-pt="Aqui, cada atendimento começa com uma conversa: entendemos seu cabelo, seu estilo e o resultado que você quer antes de qualquer procedimento." data-en="Here, every appointment starts with a conversation: we understand your hair, your style and the result you want before any procedure.">Aqui, cada atendimento começa com uma conversa: entendemos seu cabelo, seu estilo e o resultado que você quer antes de qualquer procedimento.</p>
+    <p data-pt="Agendamento online, lembrete automático e atendimento pontual — sem espera e sem surpresa." data-en="Online booking, automatic reminders and on-time service — no waiting, no surprises.">Agendamento online, lembrete automático e atendimento pontual — sem espera e sem surpresa.</p>
+    <a class="btn" href="https://wa.me/5513996104848?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20sal%C3%A3o." target="_blank" data-pt="Reservar meu horário" data-en="Reserve my spot">Reservar meu horário</a>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 data-pt="Pronta para se renovar?" data-en="Ready to renew yourself?">Pronta para se renovar?</h2>
+  <p style="color:var(--muted);margin-bottom:30px" data-pt="Chama no WhatsApp e garanta seu horário." data-en="Message us on WhatsApp and secure your spot.">Chama no WhatsApp e garanta seu horário.</p>
+  <a class="btn" href="https://wa.me/5513996104848?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20no%20sal%C3%A3o." target="_blank" data-pt="Agendar agora" data-en="Book now">Agendar agora</a>
+</section>
+
+<footer>
+  <span>Lumière Studio — modelo demonstrativo</span>
+  <span>WhatsApp (13) 99610-4848</span>
+  <span>Modelo demonstrativo criado pela GTS Global Tech Software</span>
+</footer>
+<a class="float" href="https://wa.me/5513996104848" target="_blank" aria-label="WhatsApp">✆</a>
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-pt]').forEach(el=>{el.innerHTML=el.dataset[l]});
+  document.getElementById('bpt').classList.toggle('on',l==='pt');
+  document.getElementById('ben').classList.toggle('on',l==='en');
+  document.documentElement.lang=l==='pt'?'pt-BR':'en';
+}
+</script>
+</body>
+</html>
